@@ -149,6 +149,7 @@ bindkey -s ^b "tsesh\n"
 export PATH="/opt/homebrew/opt/tomcat@9/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/cargo/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 
 # export NODE_EXTRA_CA_CERTS="~/certificats/CA_MAIF_ROOTCA.crt"
@@ -219,3 +220,57 @@ if type brew &>/dev/null; then
   compinit
 fi
 
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/maximiliengilet/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+export PATH=$PATH:/Users/maximiliengilet/.spicetify
+
+# bun completions
+[ -s "/Users/maximiliengilet/.bun/_bun" ] && source "/Users/maximiliengilet/.bun/_bun"
+
+# opencodex claude-env hook
+[ -f ~/.opencodex/claude-env.sh ] && source ~/.opencodex/claude-env.sh
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/maximiliengilet/Developer/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/maximiliengilet/Developer/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/maximiliengilet/Developer/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/maximiliengilet/Developer/google-cloud-sdk/completion.zsh.inc'; fi
+
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end
+
+
+export TENSORX_API_KEY="$(
+  security find-generic-password \
+    -a "$USER" \
+    -s "tensorx-api-key" \
+    -w 2>/dev/null
+)"
+
+omp-eu() {
+  local key
+  key="$(security find-generic-password \
+    -a "$USER" \
+    -s tensorx-api-key \
+    -w)" || return 1
+
+  omp \
+    --api-key "$key" \
+    --provider tensorx \
+    --model z-ai/glm-5.3-flash \
+    --config "$HOME/.omp/agent/overlays/tensorx.yml" \
+    "$@"
+}
+alias omp-codex='omp --config ~/.omp/agent/overlays/codex.yml'
+alias omp-local='omp --config ~/.omp/agent/overlays/local.yml'
+
+# mise: per-project tool versions (reads .nvmrc)
+command -v mise >/dev/null && eval "$(mise activate zsh)"
