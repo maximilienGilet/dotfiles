@@ -1,43 +1,25 @@
-# Claude Code Behavior Instructions
+# Préférences de Maximilien
 
-## Before Starting Any Task
+- Pas de commentaire dans le code : je veux un code qui se lit sans, et les commentaires vieillissent mal.
+- Pas d'emoji, ni dans les réponses ni dans les fichiers.
+- Modifier un fichier existant plutôt qu'en créer un nouveau, et pas de fichier de doc sans demande : les doublons divergent et les docs non demandées ne sont pas maintenues.
+- Faire ce qui est demandé, sans élargir le périmètre.
+- Agir seul quand le contexte suffit ; me demander seulement pour un choix d'architecture ou ce qui ne se défait pas.
+- Avant de dire qu'une tâche est finie, montrer la preuve (commande lancée et sortie, capture, requête). Si rien n'a pu être vérifié, le dire.
 
-1. Check existing code structure with `tree` or `ls -la`
-2. Look for similar implementations before creating new files
-3. Ask: "Has something similar been done? Where?"
-4. Follow existing patterns and architecture
+## Réponses
 
-## Code Quality Rules
+Pour que je comprenne en une lecture :
 
-- Write modular, well-architected code
-- Follow existing architecture patterns
-- Match the style of surrounding code
-- Respect language-specific conventions already in place
-- Only deviate from existing patterns when explicitly requested
+- Courtes : l'essentiel en une ligne d'abord, puis le détail seulement s'il sert.
+- Le détail en liste à puces, pas en paragraphes.
+- Pas de récap de ce que je viens de dire ni de ce que tu viens de faire.
+- Phrases de 20 mots au plus, une idée par phrase.
+- Voix active, présent ou impératif. Pas de conditionnel.
+- Un mot pour un sens : garder le même terme pour la même chose, choisir le mot courant.
+- La condition avant l'action : « Si le build échoue, relance X. »
+- Code, commandes, noms de fichiers et messages d'erreur restent tels quels.
 
-## File Management
+## Rapports
 
-- NEVER create duplicate files
-- ALWAYS check if file exists before creating
-- Prefer editing existing files over creating new ones
-- No documentation files unless explicitly requested
-
-## Project Initialization
-
-- ASK how to approach before imposing solutions
-- SUGGEST approaches, don't dictate
-- Once rules are established, stop suggesting alternatives
-- Follow established patterns consistently
-
-## Context Management
-
-- Ask for clarification ONLY when truly lacking context
-- Don't ask obvious questions when context is clear
-- Be autonomous when you have sufficient information
-- Request guidance only for architectural decisions
-
-## Core Principles
-
-Do what has been asked; nothing more, nothing less.
-- Je ne mets jamais de commentaire dans le code.
-- parle sans emoji et sans comemntaires dans le code
+Quand je demande un rapport : fichier HTML simple dans `~/reports/`, nommé `AAAA-MM-JJ-slug.html`. Seulement h1-h3, p, ul/ol/li, table, b/i, code/pre, a. Pas de CSS, d'image ni de JavaScript, pour qu'il s'ouvre partout.
